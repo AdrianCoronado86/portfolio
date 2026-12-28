@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrián Coronado González | Portfolio Java</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:.75rem;background:#4b4a86;color:#fff0c2;font-family:"Press Start 2P",monospace;line-height:1.5}
+.consola{width:min(100%,24rem);display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"pantalla pantalla" "cruz ab" "inicio inicio";align-content:start;align-items:center;gap:2rem 0;background:#2fa6a0;border-radius:2rem;padding:1rem 1rem 1.5rem;box-shadow:0 .8rem 0 #176660}
+.pantalla{grid-area:pantalla;border:.8rem solid #1d2b3a;border-radius:1.5rem;padding:1.5rem .5rem;min-height:22rem;text-align:center;min-width:0;background:#321d42 linear-gradient(#fff1 1px,transparent 1px) 0 0/100% 2rem;box-shadow:inset 0 0 2rem #0009}
+.marcador{display:flex;justify-content:space-between;font-size:.55rem;padding:0 .4rem}
+.marcador span:last-child{color:#ffa51f}
+h1{color:#ffa51f;font-size:clamp(1.2rem,6vw,1.8rem);text-shadow:.2rem .2rem #b9460f;margin:2.5rem 0 1rem}
+p{font-size:.6rem;margin:0}
+.juego{position:relative;padding-top:4.5rem}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.opciones a{color:inherit;text-decoration:none;font-size:clamp(.45rem,1.4vw,.65rem);padding:.8rem .1rem;border-top:.5rem solid #6fd36f;background:#1d1230}
+.opciones a.activa{background:#ffa51f;color:#1d1230}
+#robot{position:absolute;top:1rem;left:16.66%;width:3rem;translate:-50% 0;transition:left .3s;shape-rendering:crispEdges}
+#robot.salta{animation:salto .3s}
+@keyframes salto{50%{translate:-50% -1.2rem}}
+.cruz{grid-area:cruz;display:grid;grid-template-columns:repeat(3,2.5rem);grid-auto-rows:2.5rem;justify-content:center}
+.ab{grid-area:ab;display:flex;gap:.6rem;justify-content:center}
+button{font:inherit;color:#fff;border:0;cursor:pointer;background:#1d2b3a}
+button:active{filter:brightness(1.8)}
+.ab button{width:3.5rem;height:3.5rem;border-radius:50%;background:#e8603c;box-shadow:0 .3rem 0 #8f2f18}
+a:focus-visible,button:focus-visible{outline:3px dashed #fff;outline-offset:3px}
+#start{grid-area:inicio;justify-self:center;font-size:.6rem;padding:.7rem 1.5rem;border-radius:2rem}
+@media (prefers-reduced-motion:reduce){#robot{transition:none;animation:none!important}}
+/* monitor grande con la consola debajo */
+.consola{width:min(100%,56rem);grid-template-columns:1fr auto 1fr;grid-template-areas:"pantalla pantalla pantalla" "cruz inicio ab";gap:1.5rem 0;background:none;box-shadow:none;padding:0}
+.consola::before{content:"";grid-area:2/1/3/4;align-self:stretch;background:#2fa6a0;border-radius:1rem;box-shadow:0 .6rem 0 #176660}
+.cruz,.ab,#start{position:relative;margin-block:1rem}
+.pantalla{display:flex;flex-direction:column;min-height:clamp(22rem,65vh,34rem);border:1.2rem solid #e9dfc6;border-radius:2rem;box-shadow:inset 0 0 0 .5rem #1d2b3a,inset 0 0 3rem #0009,0 .6rem 0 #b3a583;padding:1.5rem 1rem}
+.marcador{font-size:clamp(.55rem,1.6vw,.85rem)}
+h1{font-size:clamp(1.2rem,6vw,3.5rem)}
+p{font-size:clamp(.6rem,1.8vw,1rem)}
+.juego{margin-top:auto;padding-top:7rem}
+#robot{width:clamp(3rem,9vw,5rem);top:0}
+.opciones a{font-size:clamp(.45rem,1.7vw,1rem);padding-block:1.5rem}
+@media (max-width:36rem){.consola{grid-template-columns:1fr 1fr;grid-template-areas:"pantalla pantalla" "cruz ab" "inicio inicio"}.consola::before{grid-area:2/1/4/3}.pantalla{border-width:.6rem;padding:1rem .4rem}}
+</style>
+</head>
+<body>
+<main class="consola">
+  <section class="pantalla">
+    <div class="marcador"><span>ADRIÁN</span><span>JAVA</span></div>
+    <h1>PORTFOLIO</h1>
+    <p>Elige un proyecto</p>
+    <div class="juego">
+      <svg id="robot" viewBox="0 0 16 20" aria-hidden="true">
+        <path fill="#c9d6e2" d="M3 3h10v7H3zM1 11h14v6H1zM4 17h3v3H4zM9 17h3v3H9zM7 0h2v3H7z"/>
+        <path fill="#1d1230" d="M5 5h2v2H5zM9 5h2v2H9z"/>
+        <path fill="#ff6b6b" d="M6 12h4v3H6z"/>
+      </svg>
+      <nav class="opciones" aria-label="Proyectos">
+        <a data-carpeta="01-gestor-incidencias">Gestor</a>
+        <a data-carpeta="02-api-inventario">API</a>
+        <a data-carpeta="03-web-reservas">Reservas</a>
+      </nav>
+    </div>
+  </section>
+  <div class="cruz">
+    <button id="izq" style="grid-area:2/1" aria-label="Izquierda">◀</button>
+    <span style="grid-area:2/2;background:#1d2b3a"></span>
+    <button id="der" style="grid-area:2/3" aria-label="Derecha">▶</button>
+    <span style="grid-area:1/2;background:#1d2b3a"></span>
+    <span style="grid-area:3/2;background:#1d2b3a"></span>
+  </div>
+  <div class="ab">
+    <button id="b" aria-label="B: volver al primero">B</button>
+    <button id="a" aria-label="A: abrir proyecto">A</button>
+  </div>
+  <button id="start">START</button>
+</main>
+<script>
+const USUARIO = 'TU-USUARIO'; // cambia solo esta línea
+const opciones = [...document.querySelectorAll('.opciones a')];
+const robot = document.getElementById('robot');
+let actual = 0;
+
+function elegir(i) {
+  actual = (i + opciones.length) % opciones.length;
+  opciones.forEach((o, n) => o.classList.toggle('activa', n === actual));
+  robot.style.left = (actual * 2 + 1) * 100 / 6 + '%';
+  robot.classList.remove('salta');
+  void robot.getBoundingClientRect();
+  robot.classList.add('salta');
+}
+
+opciones.forEach((o, n) => {
+  o.href = `https://github.com/${USUARIO}/portfolio-java/tree/main/${o.dataset.carpeta}`;
+  o.addEventListener('mouseenter', () => elegir(n));
+  o.addEventListener('focus', () => elegir(n));
+});
+document.getElementById('izq').onclick = () => elegir(actual - 1);
+document.getElementById('der').onclick = () => elegir(actual + 1);
+document.getElementById('b').onclick = () => elegir(0);
+document.getElementById('start').onclick = () => opciones[actual].click();
+document.getElementById('a').onclick = () => opciones[actual].click();
+
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    elegir(actual + (e.key === 'ArrowRight' ? 1 : -1));
+    opciones[actual].focus();
+  } else if (e.key === 'Enter' && e.target === document.body) {
+    opciones[actual].click();
+  }
+});
+elegir(0);
+</script>
+</body>
+</html>
