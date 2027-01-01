@@ -107,6 +107,9 @@ public class Main extends Application {
             tabla.getItems().setAll(dao.listar());
             nombre.clear();
             ubicacion.clear();
+        } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+            new Alert(Alert.AlertType.WARNING,
+                    "No se puede borrar este equipo porque tiene incidencias registradas.").showAndWait();
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
         }

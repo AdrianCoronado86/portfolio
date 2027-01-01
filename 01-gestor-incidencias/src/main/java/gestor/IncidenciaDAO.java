@@ -46,4 +46,12 @@ public class IncidenciaDAO {
             ps.executeUpdate();
         }
     }
+
+    public void borrar(int id) throws Exception {
+        try (Connection con = Conexion.abrir();
+             PreparedStatement ps = con.prepareStatement("DELETE FROM incidencias WHERE id = ?")) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
+    }
 }

@@ -67,8 +67,21 @@ public class IncidenciasPanel extends VBox {
             hacer(() -> dao.cambiarEstado(sel.id(), estado));
         });
 
+        Button borrar = new Button("Borrar incidencia");
+        borrar.setOnAction(e -> {
+            Incidencia sel = tabla.getSelectionModel().getSelectedItem();
+            if (sel == null) {
+                avisar("Selecciona una incidencia.");
+                return;
+            }
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION, "¿Borrar esta incidencia?");
+            if (confirmacion.showAndWait().filter(b -> b == ButtonType.OK).isPresent()) {
+                hacer(() -> dao.borrar(sel.id()));
+            }
+        });
+
         setPadding(new Insets(15));
-        getChildren().addAll(tabla, new HBox(10, equipos, descripcion, abrir), new HBox(10, estados, cambiar));
+        getChildren().addAll(tabla, new HBox(10, equipos, descripcion, abrir), new HBox(10, estados, cambiar, borrar));
     }
 
     private void columna(String titulo, Function<Incidencia, String> valor) {
