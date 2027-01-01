@@ -80,7 +80,7 @@ p{font-size:clamp(.6rem,1.8vw,1rem)}
 </main>
 
 <script >
-const USUARIO = 'TU-USUARIO'; // cambia solo esta línea
+const USUARIO = 'AdrianCoronado86'; //  Actualizado
 const opciones = [...document.querySelectorAll('.opciones a')];
 const robot = document.getElementById('robot');
 let actual = 0;
@@ -95,7 +95,7 @@ function elegir(i) {
 }
 
 opciones.forEach((o, n) => {
-  o.href = `https://github.com/${USUARIO}/portfolio-java/tree/main/${o.dataset.carpeta}`;
+  o.href = `https://github.com/${USUARIO}/portfolio/tree/main/${o.dataset.carpeta}`;
   o.addEventListener('mouseenter', () => elegir(n));
   o.addEventListener('focus', () => elegir(n));
 });
