@@ -27,6 +27,8 @@ public class Main extends Application {
 
         nombre.setPromptText("Nombre");
         ubicacion.setPromptText("Ubicación");
+        limitar(nombre, 80);
+        limitar(ubicacion, 80);
         tabla.getSelectionModel().selectedItemProperty().addListener((obs, antes, equipo) -> {
             if (equipo != null) {
                 nombre.setText(equipo.nombre());
@@ -44,7 +46,9 @@ public class Main extends Application {
         Button guardar = new Button("Guardar cambios");
         guardar.setOnAction(e -> {
             Equipo sel = tabla.getSelectionModel().getSelectedItem();
-            if (sel != null && nombreValido()) {
+            if (sel == null) {
+                new Alert(Alert.AlertType.WARNING, "Selecciona un equipo de la tabla.").showAndWait();
+            } else if (nombreValido()) {
                 hacer(() -> dao.actualizar(sel.id(), nombre.getText().trim(), ubicacion.getText()));
             }
         });
@@ -63,10 +67,25 @@ public class Main extends Application {
 
         VBox raiz = new VBox(10, tabla, new HBox(10, nombre, ubicacion), new HBox(10, anadir, guardar, borrar));
         raiz.setPadding(new Insets(15));
-        ventana.setScene(new Scene(raiz, 600, 450));
-        ventana.setTitle("Gestor de incidencias - Equipos");
+        IncidenciasPanel incidencias = new IncidenciasPanel();
+        Tab pestanaEquipos = new Tab("Equipos", raiz);
+        Tab pestanaIncidencias = new Tab("Incidencias", incidencias);
+        pestanaIncidencias.setOnSelectionChanged(e -> {
+            if (pestanaIncidencias.isSelected()) {
+                incidencias.recargar();
+            }
+        });
+        TabPane pestanas = new TabPane(pestanaEquipos, pestanaIncidencias);
+        pestanas.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        ventana.setScene(new Scene(pestanas, 700, 480));
+        ventana.setTitle("Gestor de incidencias");
         ventana.show();
         hacer(() -> { });
+    }
+
+    private void limitar(TextField campo, int maximo) {
+        campo.setTextFormatter(new TextFormatter<String>(cambio ->
+                cambio.getControlNewText().length() <= maximo ? cambio : null));
     }
 
     private boolean nombreValido() {
