@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/gestor_incidencias
+db.usuario=root
+db.clave=CAMBIA_ESTO
